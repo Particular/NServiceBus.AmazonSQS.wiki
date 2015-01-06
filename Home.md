@@ -1,26 +1,3 @@
-# Technical Decisions
-Below is a list of significant technical decisions made in the development of this project.
+Want to get up and running quickly? Check out the [Getting Started](https://github.com/ahofman/NServiceBus.SQS/wiki/Getting-Started) page. 
 
-## Message Headers
-At first blush it may seem obvious to put the message headers in the SQS "message attributes". However, each SQS message can only contain 10 attributes. It seems entirely likely that there are lots of systems out there that use more than 10 headers on certain messages, so this approach isn't suitable.
-
-Instead, headers are placed inside the message body.
-
-## AWS Credentials
-Use of the EnvironmentAWSCredentials class should be avoided altogether whilst this project is hosted in a public repo. The EnvironmentAWSCredentials class requires that AWS keys be placed in the app.config file, which is checked in to the repo. Naturally there is a risk that the keys will be pushed to the public repo and therefore compromised.
-
-The current implementation requires that AWS keys be placed in environment variables.
-
-## Large Messages Are Placed In S3
-
-Amazon SQS has a relatively small limit on the size of a message that can be sent - 256kB. This size includes the message body and all other metadata.
-
-If we just use SQS alone, you will not be able to send messages larger than 256kB. This is a showstopper if you are consuming messages from the [NServiceBus HTTP Gateway](http://docs.particular.net/nservicebus/introduction-to-the-gateway) that were sent from a site that uses a transport that supports larger messages (e.g., MSMQ). If you have a 4MB message arriving over the gateway, it will be unable to send it to the SQS gateway queue.
-
-To get around this limit, NServiceBus.SQS will upload message bodies that are larger than 256kB to S3, and then send an SQS message that contains the path to the S3 object. The receiving end receives the SQS message, downloads the message body from S3 (using the path contained in the SQS message), processes the message, deletes the SQS message and then finally deletes the S3 message. This way the effective size limit of a message is very large, and you needn't worry about it.
-
-Only messages that are larger than 256kB are sent via S3. Messages that can fit in a single SQS message only use SQS.
-
-This technique is separate from the [databus](http://docs.particular.net/nservicebus/databus) implementation in NServiceBus, although it is a similar idea.
-
-Hang on, we don't have transactions that span SQS and S3! What happens if the receiver deletes the SQS message, but fails to delete the S3 message body? Well, The transport will only delete the SQS message if the message was successfully processed, so there is no data loss - just an S3 object that is left dangling. To clean these old objects up, the transport will configure the S3 bucket to automatically delete any objects beyond a certain age, so you don't end up paying for the storage of orphaned message bodies.
+Want to read a bit about how the nuts and bolts work? Check out the [Technical Decisions](https://github.com/ahofman/NServiceBus.SQS/wiki/Technical-Decisions) page.
