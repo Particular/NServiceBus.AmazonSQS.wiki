@@ -1,14 +1,14 @@
 Below is a list of significant technical decisions made in the development of this project. Nothing is set in stone, all of these are up for discussion.
 
-## Message Headers
+## NServiceBus Headers Go In The SQS Message Body
 At first blush it may seem obvious to put the message headers in the SQS "message attributes". However, each SQS message can only contain 10 attributes. It seems entirely likely that there are lots of systems out there that use more than 10 headers on certain messages, so this approach isn't suitable.
 
-Instead, headers are placed inside the message body.
+Instead, NServiceBus headers are placed inside the SQS message body, in a JSON serialized format.
 
-## AWS Credentials
+## Keep AWS Credentials Out Of The Project
 Use of the EnvironmentAWSCredentials class should be avoided altogether whilst this project is hosted in a public repo. The EnvironmentAWSCredentials class requires that AWS keys be placed in the app.config file, which is checked in to the repo. Naturally there is a risk that the keys will be pushed to the public repo and therefore compromised.
 
-The current implementation requires that AWS keys be placed in environment variables.
+The current implementation requires that AWS keys be placed in environment variables instead.
 
 ## Large Messages Are Placed In S3
 
@@ -23,3 +23,11 @@ Only messages that are larger than 256kB are sent via S3. Messages that can fit 
 This technique is separate from the [databus](http://docs.particular.net/nservicebus/databus) implementation in NServiceBus, although it is a similar idea.
 
 Hang on, we don't have transactions that span SQS and S3! What happens if the receiver deletes the SQS message, but fails to delete the S3 message body? Well, The transport will only delete the SQS message if the message was successfully processed, so there is no data loss - just an S3 object that is left dangling. To clean these old objects up, the transport will configure the S3 bucket to automatically delete any objects beyond a certain age, so you don't end up paying for the storage of orphaned message bodies.
+
+## Use SQS Long Polling To Reduce Operational Costs
+
+Amazon's billing model for SQS charges you per API call made to the SQS service. This means that the more you poll a queue, the more money you spend. Therefore, we would prefer to minimize the number of times we poll a queue.
+
+SQS supports [Long Polling](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-long-polling.html) of queue messages. This allows us to make a single API call that will spin and wait for messages to appear in the queue. 
+
+The NServiceBus.SQS transport hard-codes the long polling time out to 20 seconds (the maximum value recommended by Amazon). This means that when there are no messages in a queue, the transport will only poll the queue three times a minute. 
