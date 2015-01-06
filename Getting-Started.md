@@ -1,3 +1,5 @@
+Note that the current version of NServiceBus.SQS only supports NServiceBus 4.3.2. 
+ 
 ### Set Up An AWS Account
 You will need an [AWS IAM](http://docs.aws.amazon.com/IAM/latest/UserGuide/IAM_Introduction.html) account with a pair of [Access Keys](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSGettingStartedGuide/AWSCredentials.html) to use NServiceBus.SQS. 
 The account needs the following permissions:
@@ -21,17 +23,21 @@ The NuGet package isn't publicly available yet, and so needs to be built from so
 ### Configure Your Endpoint
 When self-hosting:
 
-`Configure`
-   `.UseTransport<NServiceBus.SqsTransport>()`
+    Configure
+        .UseTransport<NServiceBus.SqsTransport>()
 
 When hosting in the NServiceBus.Host: 
 
-`public class EndpointConfig : IConfigureThisEndpoint, AsA_Server, UsingTransport<NServiceBus.SqsTransport>`
+    public class EndpointConfig : 
+        IConfigureThisEndpoint, 
+        AsA_Server, // Or AsA_Client, whatever
+        UsingTransport<NServiceBus.SqsTransport>
 
 Add a connection string to your app.config (or web.config):
 
-`<connectionStrings>`
-    `<add name="NServiceBus/Transport" connectionString="Region=ap-southeast-2;S3BucketForLargeMessages=myBucketName;S3KeyPrefix=my/key/prefix;" />`
-  `</connectionStrings>`
+    <connectionStrings>
+        <add name="NServiceBus/Transport" connectionString="Region=ap-southeast-2;S3BucketForLargeMessages=myBucketName;S3KeyPrefix=my/key/prefix;" />
+    </connectionStrings>
+
 
 And you should be good to go!
