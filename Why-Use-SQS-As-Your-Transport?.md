@@ -22,4 +22,12 @@ Auto-scaling isn't just about scaling however. Perhaps even more importantly, it
 
 Auto-scaling periodically performs a customisable health check on each server in the group. If a server is "unhealthy", it is simply terminated. A brand new instance is then created to replace it. This mechanism gives your system the capability to automatically recover from pretty much any kind of fault that occurs in your servers.
 
-To put it simply, if you're on AWS, and you're not using Auto Scaling, you're not getting the most out of AWS. 
+To put it simply, if you're on AWS, and you're not using Auto Scaling, you might not be getting the most out of what AWS has to offer. 
+
+## What About RabbitMQ?
+
+If you're expecting high volumes of messages (i.e., millions per day), and your SLA's are tight (I.e., delays of a few minutes are not acceptable) then RabbitMQ will be a better fit for you.
+
+Otherwise, SQS will perform just fine, cost roughly the same, and will be much, much easier to set up, operate and monitor.
+
+More on this soon...
