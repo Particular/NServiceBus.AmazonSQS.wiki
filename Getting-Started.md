@@ -1,5 +1,3 @@
-Note that the current version of NServiceBus.SQS only supports NServiceBus 4.3.2. 
- 
 ### Set Up An AWS Account
 You will need an [AWS IAM](http://docs.aws.amazon.com/IAM/latest/UserGuide/IAM_Introduction.html) account with a pair of [Access Keys](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSGettingStartedGuide/AWSCredentials.html) to use NServiceBus.SQS. 
 The account needs the following permissions:
