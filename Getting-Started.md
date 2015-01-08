@@ -18,7 +18,10 @@ Once you have a pair of Access Keys (Access Key ID and Secret Access Key), you w
 * Secret Access Key goes in AWS_SECRET_ACCESS_KEY
 
 ### Install The NuGet Package
-The NuGet package isn't publicly available yet, and so needs to be built from source. 
+
+    PM> Install-Package NServiceBus.SQS
+
+See the [NuGet Gallery](https://www.nuget.org/packages/NServiceBus.SQS/0.1.0) for details. 
 
 ### Configure Your Endpoint
 When self-hosting:
