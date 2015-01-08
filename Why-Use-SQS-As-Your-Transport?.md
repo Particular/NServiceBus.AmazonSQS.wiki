@@ -10,7 +10,7 @@ However, this approach doesn't mesh well with [AWS Auto Scaling](http://aws.amaz
 
 You could configure AS to not terminate any EBS volumes when scaling down - however, this leaves you with an orphaned volume, potentially with messages on it, with nothing processing them. Naturally this is a problem if you have SLAs to meet.
 
-There are certainly solutions to these problems. However, the guidance from Amazon is, very simply, "use SQS as your queue!" Using SQS as your transport will help you get the most out of AWS and the Auto Scaling feature in particular.
+You could certainly invest some time and effort into coming up with solutions to these problems. However, the guidance from Amazon is, very simply, "use SQS as your queue!" Using SQS as your transport will help you get the most out of AWS and the Auto Scaling feature in particular.
 
 ## Hang On, Why Should I Care About Auto Scaling?
 
@@ -22,7 +22,7 @@ Auto-scaling isn't just about scaling however. Perhaps even more importantly, it
 
 Auto-scaling periodically performs a customisable health check on each server in the group. If a server is "unhealthy", it is simply terminated. A brand new instance is then created to replace it. This mechanism gives your system the capability to automatically recover from pretty much any kind of fault that occurs in your servers.
 
-To put it simply, if you're on AWS, and you're not using Auto Scaling, you might not be getting the most out of what AWS has to offer. 
+To put it simply, if you're on AWS, and you're not using Auto Scaling, you might be paying too much for EC2, and your system may not be as resilient as it could be.
 
 ## What About RabbitMQ?
 
