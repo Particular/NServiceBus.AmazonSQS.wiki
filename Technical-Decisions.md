@@ -31,3 +31,13 @@ Amazon's billing model for SQS charges you per API call made to the SQS service.
 SQS supports [Long Polling](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-long-polling.html) of queue messages. This allows us to make a single API call that will spin and wait for messages to appear in the queue. 
 
 The NServiceBus.SQS transport hard-codes the long polling time out to 20 seconds (the maximum value recommended by Amazon). This means that when there are no messages in a queue, the transport will only poll the queue three times a minute. 
+
+## Receive Many Messages Per API Call
+
+As above, we want to minimize the number of times we poll a queue in order to minimize the amount of money we pay. 
+
+The ReceiveMessage method allows us to receive multiple messages per call (up to 10 messages, or up to 256k in total size, whichever limit is hit first). Receiving as many messages as possible will minimize the amount of money you pay to Amazon.
+
+However, the tradeoff here is performance - if 10 messages are received at once, those 10 messages will be processed *serially*. On the other hand, of you receive 1 message at a time, but on 10 different threads, you will process each of those 10 messages in parallel, but pay for 10 API calls. 
+
+We allow you to make your own choice on the tradeoff of performance vs. cost via the configuration parameter "MaxReceiveMessageBatchSize". If reducing costs is more important that performance, you would set this value to something relatively high (up to 10). If performance was more important, you'd set to to a lower value (as low as 1).  
