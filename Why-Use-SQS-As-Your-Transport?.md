@@ -26,8 +26,28 @@ To put it simply, if you're on AWS, and you're not using Auto Scaling, you might
 
 ## What About RabbitMQ?
 
-If you're expecting high volumes of messages (i.e., millions per day), and your SLA's are tight (I.e., delays of a few minutes are not acceptable) then RabbitMQ will be a better fit for you.
+The short answer - RabbitMQ is a great technology. If you're expecting a very high volume of messages (i.e., millions per hour), it will cost you orders of magnitude less money than SQS. For systems expecting smaller volumes of messages, RabbitMQ will cost you roughly the same as SQS. 
 
-Otherwise, SQS will perform just fine, cost roughly the same, and will be much, much easier to set up, operate and monitor.
+Regardless of the size of the system, RabbitMQ will cost you a lot more time and effort to set up, maintain and monitor when compared SQS. 
 
-More on this soon...
+### Infrastructure Costs
+
+You could have a single EC2 instance that serves as your RabbitMQ broker, and chances are this setup will be a lot cheaper than SQS. However, this setup isn't really a fair comparison, as it's not highly available like SQS is. It also won't be as durable as SQS unless we add an EBS volume. So, in the interests of a fair comparison, let's consider the smallest possible RabbitMQ deployment that has similar availability and durability characteristics as SQS. We can then fairly compare the costs of both technologies.
+
+Let's consider two t2.micro instances. Each one hosts a RabbitMQ cluster node - they both form a single logical broker. Each one resides in a different AZ, so if one AZ goes down, the broker will still be available. Each one has a 30GB EBS volume that will be used to persist messages, so the messages won't be lost if one of the instances is terminated. This setup gives us comparable availability and durability characteristics to SQS.
+
+This setup will cost a minimum of $23.40 per month (using reserved instances for a 3 year term). This is the cost for a single broker; if you want to have additional brokers for development, QA, staging / pre-production, etc., you'll need to pay more. Note that this is the money you pay to Amazon, and doesn't count the cost of your time for setting this up.
+
+Now let's consider a budget of $23.40 per month if we were to spend it on SQS. $23.40 gives us 47.8 million API calls for the month. Let's say we do 10 million receives, and each receive call receives 3 messages on average. Say we do 30 million sends, and the other 7.8 million are "other" API calls (e.g., creating, purging,. That's 30 million messages a month, or a million messages per day, or about 11 messages per second. More importantly, it takes significantly less time to set this up. 
+
+Can the RabbitMQ cluster of t2.micro instances send and receive 11 durable messages per second? I'm not going to try to answer that properly, but I'll guess that it can probably do *more* than that. It could definitely do a *lot* more if you turned off persistence - which isn't an option in SQS. 
+
+So why wouldn't you use RabbitMQ?
+
+### It's Not About Performance
+
+As I've alluded to already, RabbitMQ requires significant investment to set up, maintain and monitor. Remember, with a broker style architecture, the broker is a single point of failure - so you have to spend a lot of time bulletproofing it. You'll need to set it up with high availability and durability, which means clustering or federation. You'll have to integrate RabbitMQ with your monitoring solution, and then put all the processes in place to monitor the broker in production. You'll need to detect when hard drives are nearly full, when CPU or IO is nearly saturated, and take appropriate action.  You may want to consider securing your queues with the LDAP plugin, and you may want to integrate that with your monitoring as well, so you can be notified of many authentication failures. You'll probably spend a chunk of time doing performance tuning, and you'll spend time updating the software as new RabbitMQ versions are released. 
+
+Naturally, with certain systems or certain teams, all that work will be well and truly worth it. With others, it may seem like overkill.
+
+With SQS, you don't need to worry about any of that. Production quality security (with IAM), availability, durability, maintenance and updates are all done for you, transparently. Just sign up an AWS account, install and configure NServiceBus.SQS, and you're ready to go. 
