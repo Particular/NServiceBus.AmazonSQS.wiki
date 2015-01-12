@@ -6,6 +6,7 @@ The account needs the following permissions:
 * SQS::GetQueueUrl
 * SQS::ReceiveMessage
 * SQS::SendMessage
+* S3::PutBucket
 * S3::DeleteObject
 * S3::GetObject
 * S3::PutObject
