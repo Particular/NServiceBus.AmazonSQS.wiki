@@ -42,12 +42,14 @@ Now let's consider a budget of $23.40 per month if we were to spend it on SQS. $
 
 Can the RabbitMQ cluster of t2.micro instances send and receive 11 durable messages per second? I'm not going to try to answer that properly, but I'll guess that it can probably do *more* than that. It could definitely do a *lot* more if you turned off persistence - which isn't an option in SQS. 
 
+Bottom line - spending the same amount of money (but significantly different amounts of *time*), you'll get better performance out of RabbitMQ.
+
 So why wouldn't you use RabbitMQ?
 
-### It's Not About Performance
+### Maintenance - The Most Expensive Phase Of Any Project
 
 As I've alluded to already, RabbitMQ requires significant investment to set up, maintain and monitor. Remember, with a broker style architecture, the broker is a single point of failure - so you have to spend a lot of time bulletproofing it. You'll need to set it up with high availability and durability, which means clustering or federation. You'll have to integrate RabbitMQ with your monitoring solution, and then put all the processes in place to monitor the broker in production. You'll need to detect when hard drives are nearly full, when CPU or IO is nearly saturated, and take appropriate action.  You may want to consider securing your queues with the LDAP plugin, and you may want to integrate that with your monitoring as well, so you can be notified of many authentication failures. You'll probably spend a chunk of time doing performance tuning, and you'll spend time updating the software as new RabbitMQ versions are released. 
 
 Naturally, with certain systems or certain teams, all that work will be well and truly worth it. With others, it may seem like overkill.
 
-With SQS, you don't need to worry about any of that. Production quality security (with IAM), availability, durability, maintenance and updates are all done for you, transparently. Just sign up an AWS account, install and configure NServiceBus.SQS, and you're ready to go. 
+With SQS, you don't need to worry about any of that. Production quality security (with IAM), availability, durability, maintenance and updates are all done for you, transparently. Just sign up an AWS account, install and configure NServiceBus.SQS, and you're ready to go. Amazon take care of maintaining the queueing infrastructure for you. Over the course of a product with a lifetime of more than a few years, this could amount to a huge *overall* cost saving.
