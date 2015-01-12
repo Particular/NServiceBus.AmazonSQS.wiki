@@ -20,7 +20,7 @@ Once you have a pair of Access Keys (Access Key ID and Secret Access Key), you w
 
     PM> Install-Package NServiceBus.SQS
 
-See the [NuGet Gallery](https://www.nuget.org/packages/NServiceBus.SQS/0.1.0) for details. 
+See the [NuGet Gallery](https://www.nuget.org/packages/NServiceBus.SQS) for details. 
 
 ### Configure Your Endpoint
 When self-hosting:
