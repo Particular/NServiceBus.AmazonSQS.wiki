@@ -2,11 +2,40 @@
 
 **Mandatory**
 
+**Default**: None. 
+
+This is the Amazon Web Services [Region](http://docs.aws.amazon.com/general/latest/gr/rande.html) in which to access the SQS service. Must be one of:
+* us-east-1
+* us-west-2
+* eu-west-1
+* eu-central-1
+* ap-southeast-1
+* ap-southeast-2
+* ap-northeast-1
+* sa-east-1
+
+**Example**: For the Sydney region, you would specify 
+
+    Region=ap-southeast-2; 
+
+***
+
 ## S3BucketForLargeMessages
 
 **Optional**
 
 **Default**: Empty. Any attempt to send a large message with an empty S3 bucket will fail. 
+
+This is the name of an S3 Bucket that will be used to store message bodies for messages that are larger than 256k in size. If this option is not specified, S3 will not be used at all. Any attempt to send a message larger than 256k will throw if this option hasn't been specified. 
+
+If the specified bucket doesn't exist, NServiceBus.SQS will create it when the endpoint starts up. 
+
+**Example**: To use a bucket named nsb-sqs-messages, you would specify:
+
+    S3BucketForLargeMessages=nsb-sqs-messages;
+
+
+***
 
 ## S3KeyPrefix
 
@@ -14,11 +43,29 @@
 
 **Default**: Empty.
 
+This is the path within the specified S3 Bucket to store large message bodies. It is an error to specify this option without specifying a value for S3BucketForLargeMessages.
+
+**Example**: To specify a path of "my/sample/path", you would specify:
+
+    S3BucketForLargeMessages=my-bucket;S3KeyPrefix=my/sample/path;
+
+***
+
 ## MaxTTLDays
 
 **Optional**
 
 **Default**: 4.
+
+This is the maximum number of days that a message will be retained within SQS and S3. If you send a message, and that message is not received and successfully processed within the specified time, the message will be lost. This value applies to both SQS and S3 - messages in SQS will be deleted after this amount of time expires, and large message bodies stored in S3 will automatically be deleted after this amount of time expires.
+
+The maximum value is 14 days. 
+
+**Example**: To set this to the maximum value, you would specify:
+    
+    MaxTTLDays=10;
+
+***
 
 ## MaxReceiveMessageBatchSize 
 
@@ -26,3 +73,12 @@
 
 **Default**: 10.
  
+This is the maximum number of messages that a receiving thread will attempt to receive in a single API call. The maximum value permitted is 10. 
+
+If you leave this set to 10, and 10 messages are available in the queue, then all 10 messages are received at once, you will only be charged for a single API call, and those 10 messages will be processed *serially*.
+
+On the other hand, if you set this to 1, and 10 messages are available in the queue, then 10 messages are received in 10 separate API calls, you will be charged for 10 API calls, and those 10 messages will be processed *in parallel*.
+
+**Example**: To set this to 1, you would specify:
+
+    MaxReceiveMessageBatchSize=1;
