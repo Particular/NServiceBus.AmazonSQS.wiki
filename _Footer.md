@@ -1,1 +1,1 @@
-Get in touch with me on [Twitter](https://twitter.com/AdrianHofman)!
+Everything here is up for discussion - email me, or get in touch with me on [Twitter](https://twitter.com/AdrianHofman)!
