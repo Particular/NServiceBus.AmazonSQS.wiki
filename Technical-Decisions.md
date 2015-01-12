@@ -6,9 +6,9 @@ At first blush it may seem obvious to put the message headers in the SQS "messag
 Instead, NServiceBus headers are placed inside the SQS message body, in a JSON serialized format.
 
 ## Keep AWS Credentials Out Of The Project
-Use of the EnvironmentAWSCredentials class should be avoided altogether whilst this project is hosted in a public repo. The EnvironmentAWSCredentials class requires that AWS keys be placed in the app.config file, which is checked in to the repo. Naturally there is a risk that the keys will be pushed to the public repo and therefore compromised.
+The AWS SDK for .NET provides a few different ways to provide credentials to AWS. Use of the EnvironmentAWSCredentials class should be avoided altogether whilst this project is hosted in a public repo. The EnvironmentAWSCredentials class requires that AWS keys be placed in the app.config file, which is checked in to the repo. Naturally there is a risk that the keys will be pushed to the public repo and therefore compromised.
 
-The current implementation requires that AWS keys be placed in environment variables instead.
+The current implementation uses the EnvironmentVariablesAWSCredentials, which requires that AWS keys be placed in environment variables instead. See [this section of the Getting Started page](https://github.com/ahofman/NServiceBus.SQS/wiki/Getting-Started#set-up-an-aws-account) for details on how to set up the environment variables. 
 
 ## Large Messages Are Placed In S3
 
@@ -16,7 +16,7 @@ Amazon SQS has a relatively small limit on the size of a message that can be sen
 
 If we just use SQS alone, you will not be able to send messages larger than 256kB. This is a showstopper if you are consuming messages from the [NServiceBus HTTP Gateway](http://docs.particular.net/nservicebus/introduction-to-the-gateway) that were sent from a site that uses a transport that supports larger messages (e.g., MSMQ). If you have a 4MB message arriving over the gateway, it will be unable to send it to the SQS gateway queue.
 
-To get around this limit, NServiceBus.SQS will upload message bodies that are larger than 256kB to S3, and then send an SQS message that contains the path to the S3 object. The receiving end receives the SQS message, downloads the message body from S3 (using the path contained in the SQS message), processes the message, deletes the SQS message and then finally deletes the S3 message. This way the effective size limit of a message is very large, and you needn't worry about it.
+To get around this limit, NServiceBus.SQS will upload message bodies that are larger than 256kB to S3, and then send an SQS message that contains the path to the S3 object. The receiving end receives the SQS message, downloads the message body from S3 (using the path contained in the SQS message), processes the message, deletes the SQS message and then finally deletes the S3 message. This way the effective size limit of a message is very large, and you needn't worry about it. All that is required is to set the [S3BucketForLargeMessages](https://github.com/ahofman/NServiceBus.SQS/wiki/Configuration-Options#s3bucketforlargemessages) and [S3KeyPrefix](https://github.com/ahofman/NServiceBus.SQS/wiki/Configuration-Options#s3keyprefix) configuration options, and NServiceBus.SQS takes care of the rest.
 
 Only messages that are larger than 256kB are sent via S3. Messages that can fit in a single SQS message only use SQS.
 
@@ -40,4 +40,4 @@ The ReceiveMessage method allows us to receive multiple messages per call (up to
 
 However, the tradeoff here is performance - if 10 messages are received at once, those 10 messages will be processed *serially*. On the other hand, of you receive 1 message at a time, but on 10 different threads, you will process each of those 10 messages in parallel, but pay for 10 API calls. 
 
-We allow you to make your own choice on the tradeoff of performance vs. cost via the configuration parameter "MaxReceiveMessageBatchSize". If reducing costs is more important that performance, you would set this value to something relatively high (up to 10). If performance was more important, you'd set to to a lower value (as low as 1).  
+We allow you to make your own choice on the tradeoff of performance vs. cost via the configuration parameter "[MaxReceiveMessageBatchSize](https://github.com/ahofman/NServiceBus.SQS/wiki/Configuration-Options#maxreceivemessagebatchsize)". If reducing costs is more important that performance, you would set this value to something relatively high (up to 10). If performance was more important, you'd set to to a lower value (as low as 1).  
