@@ -40,9 +40,9 @@ This setup will cost a minimum of $23.40 per month (using reserved instances for
 
 Now let's consider a budget of $23.40 per month if we were to spend it on SQS. $23.40 gives us 47.8 million API calls for the month. Let's say we do 10 million receives, and each receive call receives 3 messages on average. Say we do 30 million sends, and the other 7.8 million are "other" API calls (e.g., creating, purging,. That's 30 million messages a month, or a million messages per day, or about 11 messages per second. More importantly, it takes significantly less time to set this up. 
 
-Can the RabbitMQ cluster of t2.micro instances send and receive 11 durable messages per second? I'm not going to try to answer that properly, but I'll guess that it can probably do *more* than that. It could definitely do a *lot* more if you turned off persistence - which isn't an option in SQS. 
+Can the RabbitMQ cluster of t2.micro instances send and receive 11 durable messages per second? I'm not going to try to answer that properly, but based on the many benchmarks that are available out there I'll guess that it can probably do *more* than that. It could definitely do a *lot* more if you turned off persistence - which isn't an option in SQS. (I'm not going to bother measuring this properly, because performance isn't really my point here at all. Let's just say RabbitMQ is same or better and leave it at that). 
 
-Bottom line - spending the same amount of money (but significantly different amounts of *time*), you'll get better performance out of RabbitMQ.
+Bottom line - spending the same amount of money (but significantly different amounts of *time*), you'll get roughly the same or better performance out of RabbitMQ.
 
 So why wouldn't you use RabbitMQ?
 
