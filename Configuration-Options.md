@@ -63,7 +63,7 @@ The maximum value is 14 days.
 
 **Example**: To set this to the maximum value, you would specify:
     
-    MaxTTLDays=10;
+    MaxTTLDays=14;
 
 ***
 
