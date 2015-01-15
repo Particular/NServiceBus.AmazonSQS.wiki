@@ -1,3 +1,74 @@
+## CredentialSource
+
+**Optional**
+
+**Default**: EnvironmentVariables.
+
+This tells the endpoint where to look for AWS credentials. This can be one of:
+* EnvironmentVariables: The endpoint will extract an AWS Access Key ID and AWS Secret Access Key from the environment variables AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY respectively. 
+* InstanceProfile: the endpoint will use the credentials of the first EC2 role attached to the EC2 instance. Naturally this only valid when running the endpoint on an EC2 instance. 
+
+**Example**: To use the credentials of an EC2 role, specify:
+
+    CredentialSource=InstanceProfile;
+
+*** 
+
+## MaxReceiveMessageBatchSize 
+
+**Optional**
+
+**Default**: 10.
+ 
+This is the maximum number of messages that a receiving thread will attempt to receive in a single API call. The maximum value permitted is 10. 
+
+If you leave this set to 10, and 10 messages are available in the queue, then all 10 messages are received at once, you will only be charged for a single API call, and those 10 messages will be processed *serially*.
+
+On the other hand, if you set this to 1, and 10 messages are available in the queue, then 10 messages are received in 10 separate API calls, you will be charged for 10 API calls, and those 10 messages will be processed *in parallel*.
+
+**Example**: To set this to 1, you would specify:
+
+    MaxReceiveMessageBatchSize=1;
+
+***
+
+## MaxTTLDays
+
+**Optional**
+
+**Default**: 4.
+
+This is the maximum number of days that a message will be retained within SQS and S3. If you send a message, and that message is not received and successfully processed within the specified time, the message will be lost. This value applies to both SQS and S3 - messages in SQS will be deleted after this amount of time expires, and large message bodies stored in S3 will automatically be deleted after this amount of time expires.
+
+The maximum value is 14 days. 
+
+**Example**: To set this to the maximum value, you would specify:
+    
+    MaxTTLDays=14;
+
+***
+
+## QueueNamePrefix 
+
+**Optional**
+
+**Default**: None.
+ 
+When specified, this string value will be prepended to the name of every SQS queue referenced by the endpoint. This is useful when deploying many instances of the same application in the same AWS region (say, a development instance, a QA instance and a production instance), and you need to differentiate the queue names somehow. 
+
+**Example**: For a development instance, you might specify:
+
+    QueueNamePrefix=DEV-;
+
+Queue names for the endpoint called "MyEndpoint" might then look like:
+
+    DEV-MyEndpoint
+    DEV-MyEndpoint-Retries
+    DEV-MyEndpoint-Timeouts
+    DEV-MyEndpoint-TimeoutsDispatcher
+
+***
+
 ## Region
 
 **Mandatory**
@@ -51,34 +122,5 @@ This is the path within the specified S3 Bucket to store large message bodies. I
 
 ***
 
-## MaxTTLDays
 
-**Optional**
 
-**Default**: 4.
-
-This is the maximum number of days that a message will be retained within SQS and S3. If you send a message, and that message is not received and successfully processed within the specified time, the message will be lost. This value applies to both SQS and S3 - messages in SQS will be deleted after this amount of time expires, and large message bodies stored in S3 will automatically be deleted after this amount of time expires.
-
-The maximum value is 14 days. 
-
-**Example**: To set this to the maximum value, you would specify:
-    
-    MaxTTLDays=14;
-
-***
-
-## MaxReceiveMessageBatchSize 
-
-**Optional**
-
-**Default**: 10.
- 
-This is the maximum number of messages that a receiving thread will attempt to receive in a single API call. The maximum value permitted is 10. 
-
-If you leave this set to 10, and 10 messages are available in the queue, then all 10 messages are received at once, you will only be charged for a single API call, and those 10 messages will be processed *serially*.
-
-On the other hand, if you set this to 1, and 10 messages are available in the queue, then 10 messages are received in 10 separate API calls, you will be charged for 10 API calls, and those 10 messages will be processed *in parallel*.
-
-**Example**: To set this to 1, you would specify:
-
-    MaxReceiveMessageBatchSize=1;
