@@ -99,7 +99,7 @@ This is the Amazon Web Services [Region](http://docs.aws.amazon.com/general/late
 
 This is the name of an S3 Bucket that will be used to store message bodies for messages that are larger than 256k in size. If this option is not specified, S3 will not be used at all. Any attempt to send a message larger than 256k will throw if this option hasn't been specified. 
 
-If the specified bucket doesn't exist, NServiceBus.SQS will create it when the endpoint starts up. 
+If the specified bucket doesn't exist, NServiceBus.AmazonSQS will create it when the endpoint starts up. 
 
 **Example**: To use a bucket named nsb-sqs-messages, you would specify:
 
