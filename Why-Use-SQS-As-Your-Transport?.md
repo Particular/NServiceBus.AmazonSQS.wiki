@@ -52,4 +52,4 @@ As I've alluded to already, RabbitMQ requires significant investment to set up, 
 
 Naturally, with certain systems or certain teams, all that work will be well and truly worth it. With others, it may seem like overkill.
 
-With SQS, you don't need to worry about any of that. Production quality security (with IAM), availability, durability, maintenance and updates are all done for you, transparently. Just sign up an AWS account, install and configure NServiceBus.SQS, and you're ready to go. Amazon take care of maintaining the queueing infrastructure for you. Over the course of a product with a lifetime of more than a few years, this could amount to a huge *overall* cost saving.
+With SQS, you don't need to worry about any of that. Production quality security (with IAM), availability, durability, maintenance and updates are all done for you, transparently. Just sign up an AWS account, install and configure NServiceBus.AmazonSQS, and you're ready to go. Amazon take care of maintaining the queueing infrastructure for you. Over the course of a product with a lifetime of more than a few years, this could amount to a huge *overall* cost saving.
