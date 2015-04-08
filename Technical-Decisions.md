@@ -42,11 +42,16 @@ However, the tradeoff here is performance - if 10 messages are received at once,
 
 We allow you to make your own choice on the tradeoff of performance vs. cost via the configuration parameter "[MaxReceiveMessageBatchSize](https://github.com/ahofman/NServiceBus.AmazonSQS/wiki/Configuration-Options#maxreceivemessagebatchsize)". If reducing costs is more important that performance, you would set this value to something relatively high (up to 10). If performance was more important, you'd set to to a lower value (as low as 1).  
 
-## Use SQS Message Delays for Timeouts By Default
+## Allow Option To Use SQS Message Delays for Timeouts
 
 SQS allows message senders to specify a time delay when sending a message. When a delay period is specified, receivers will not be able to receive a message until the delay period has expired. This SQS feature is an excellent fit for the timeouts feature in NServiceBus.
 
 Using SQS message delays instead of NServiceBus' built in TimeoutManager means that a timeout queue is never used. Therefore, there's no need for each endpoint to run a bunch of threads that continually poll the timeout queue. This results in fewer SQS API calls, which saves you money. 
 
-The caveat is that message delays in SQS can be no longer than 15 minutes. If your system requires timeouts that are longer than that, you'll need to configure the transport to use TimeoutManager instead. 
+The caveat is that message delays in SQS can be no longer than 15 minutes. If your system requires timeouts that are longer than that, you'll need to use the default TimeoutManager implementation instead. 
+
+Use of SQS message delays is opt-in. This can be configured like so:
+
+    configuration.UseTransport<SqsTransport>()
+        .UseSqsDeferral();
 
