@@ -121,19 +121,7 @@ This is the path within the specified S3 Bucket to store large message bodies. I
     S3BucketForLargeMessages=my-bucket;S3KeyPrefix=my/sample/path;
 
 ***
-## ProxyHost
 
-**Optional**
-
-**Default**: Empty.
-
-This is the name of the host of the proxy server that the client must authenticate to, if one exists.
-
-**Example**: 
-
-    ProxyHost=127.0.0.1;
-
-***
 ## ProxyHost and ProxyPort
 
 **Optional**
