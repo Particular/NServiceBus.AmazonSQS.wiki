@@ -121,6 +121,32 @@ This is the path within the specified S3 Bucket to store large message bodies. I
     S3BucketForLargeMessages=my-bucket;S3KeyPrefix=my/sample/path;
 
 ***
+## ProxyHost
+
+**Optional**
+
+**Default**: Empty.
+
+This is the name of the host of the proxy server that the client must authenticate to, if one exists.
+
+**Example**: 
+
+    ProxyHost=127.0.0.1;
+
+***
+## ProxyHost and ProxyPort
+
+**Optional**
+
+**Default**: Empty.
+
+This is the name of the host of the proxy server that the client must authenticate to, if one exists. If ProxyHost is specified, ProxyPort must also be specified.
+
+Note that the username and password for the proxy can not be specified via the connection string; they are sourced from environment variables instead. The username must be set in NSERVICEBUS_AMAZONSQS_PROXY_AUTHENTICATION_USERNAME and the password must be set in NSERVICEBUS_AMAZONSQS_PROXY_AUTHENTICATION_PASSWORD .
+
+**Example**: 
+
+    ProxyHost=127.0.0.1;ProxyPort=8888
 
 
 
