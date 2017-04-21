@@ -7,4 +7,4 @@
 Running the Acceptance Tests 
 
 Transport.UseSpecific = SqsTransport
-SqsTransport.ConnectionString = blah
+SqsTransport.ConnectionString = blah - use TruncateLongQueueNames=true
