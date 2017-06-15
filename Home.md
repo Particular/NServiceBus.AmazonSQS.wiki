@@ -1,3 +1,4 @@
+The user-facing documentation for NServiceBus.AmazonSQS can be found at [https://docs.particular.net/nservicebus/sqs/](https://docs.particular.net/nservicebus/sqs/).
 
-Want to read a bit about how the nuts and bolts work? Check out the [Technical Decisions](https://github.com/ahofman/NServiceBus.AmazonSQS/wiki/Technical-Decisions) page.
+For details on how the internals work and why, see the [Technical Decisions](https://github.com/ahofman/NServiceBus.AmazonSQS/wiki/Technical-Decisions) page.
 
